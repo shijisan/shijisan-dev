@@ -45,7 +45,7 @@ export type SlideItem = {
 function mapSpotifyTracksToSlides(tracks: Track[]): SlideItem[] {
    if (!tracks) return [];
 
-   return tracks.map(track => ({
+   return tracks?.map(track => ({
       imageUrl: track.album.images[0].url,
       title: track.name,
       subtitle: track.artists.map(artist => artist.name),
@@ -53,7 +53,7 @@ function mapSpotifyTracksToSlides(tracks: Track[]): SlideItem[] {
 }
 
 function mapSteamGamesToSlides(games: RecentPlayed[]): SlideItem[] {
-   return games.map((game, idx) => ({
+   return games?.map((game, idx) => ({
       id: idx,
       appid: game.appid,
       imageUrl: `https://cdn.akamai.steamstatic.com/steam/apps/${game.appid}/header.jpg`,
@@ -77,16 +77,26 @@ export default function Showcase() {
    const placeholderArray = [placeholderSlide]
 
    const fetchTopTracks = async () => {
+      try {
       const res = await fetch("/api/spotify/topTracks");
+      if (!res.ok) throw new Error("Server error");
       const data = await res.json();
       const mapped = mapSpotifyTracksToSlides(data.items);
       setSpotifySlides(mapped);
+      } catch (err) {
+         console.error(err);
+      }
    };
 
    const fetchRecentlyPlayed = async () => {
+      try {
       const res = await axios.get("/api/steam/recentPlayed");
+      if (res.status !== 200) throw new Error("Server error");
       const mapped = mapSteamGamesToSlides(res.data.response.games);
       setSteamSlides(mapped);
+      } catch (err) {
+         console.error(err);
+      }
    }
    
    useEffect(() => {

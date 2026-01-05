@@ -61,14 +61,19 @@ export default function Carousel({ slides }: CarouselProps) {
                            <div className="relative md:max-w-60 h-6 overflow-hidden">
                               <PingPongMarquee text={slide.title} />
                            </div>
-                           <ul className="text-sm text-foreground/70 leading-snug">
+                           <ul className="text-sm text-foreground/70 leading-snug flex">
                               {Array.isArray(slide.subtitle) ? (
-                                 slide.subtitle.map((item, idx) => (
-                                    <p key={idx}>{item}</p>
-                                 ))
-                              ) : (
-                                 <p>{slide.subtitle}</p>
-                              )}
+                              <p className="line-clamp-1">
+                                 {slide.subtitle.map((item, idx) => (
+                                    <span key={idx}>
+                                    {item}
+                                    {idx < slide.subtitle!.length - 1 ? ',\u00a0' : ''}
+                                    </span>
+                                 ))}
+                              </p>
+                              ) : slide.subtitle ? (
+                              <p className="line-clamp-1">{slide.subtitle}</p>
+                              ) : null}
                            </ul>
                         </div>
                      </div>
