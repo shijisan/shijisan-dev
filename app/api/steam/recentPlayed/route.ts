@@ -17,7 +17,7 @@ export async function GET() {
     const recentGames = res.data.response.games;
 
     const games = await Promise.all(
-      recentGames.map(async recentGame => {
+      recentGames.map(async (recentGame: {appid: number; name: string; playtime_forever: number }) => {
         const res = await axios.get(
           `https://store.steampowered.com/api/appdetails?appids=${recentGame.appid}&filters=basic,genres`
         );
