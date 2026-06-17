@@ -65,6 +65,7 @@ function mapSteamGamesToSlides(games: RecentPlayed[]): SlideItem[] {
 export default function Showcase() {
    const [spotifySlides, setSpotifySlides] = useState<SlideItem[]>([]);
    const [steamSlides, setSteamSlides] = useState<SlideItem[]>([]);
+   const [spotifyStatus, setSpotifyStatus] = useState<"BAD" | "GOOD" | null >(null);
 
    const placeholderSlide = {
       id: 1,
@@ -78,6 +79,13 @@ export default function Showcase() {
 
    const fetchTopTracks = async () => {
       const res = await fetch("/api/spotify/topTracks");
+
+      if (!res.ok) {
+         setSpotifyStatus("BAD");
+         return;
+      }
+
+      setSpotifyStatus("GOOD");
       const data = await res.json();
       const mapped = mapSpotifyTracksToSlides(data.items);
       setSpotifySlides(mapped);
@@ -85,10 +93,10 @@ export default function Showcase() {
 
    const fetchRecentlyPlayed = async () => {
       const res = await axios.get("/api/steam/recentPlayed");
-      const mapped = mapSteamGamesToSlides(res.data.response.games);
+      const mapped = mapSteamGamesToSlides(res.data);
       setSteamSlides(mapped);
    }
-   
+
    useEffect(() => {
       fetchTopTracks();
       fetchRecentlyPlayed();
@@ -115,11 +123,24 @@ export default function Showcase() {
                   <div className="bg-neutral-900 border border-primary/10 rounded-xl shadow-sm overflow-hidden">
                      <div className="p-4 pb-2">
                         <h2 className="text-sm text-foreground/70">
-                           REST fetch from <span className="text-primary">Spotify API</span> + OAuth
+                           {spotifyStatus === "BAD" ? (
+                              <span>
+                                 Spotify Embed (API broke due to Policy Changes)
+                              </span>
+                           ) : (
+                              <span>
+                                 REST fetch from <span className="text-primary">Spotify API</span> + OAuth
+                              </span>
+                           )}
                         </h2>
                      </div>
                      <div className="px-2 pb-4">
-                        <Carousel slides={spotifySlides?.length > 0 ? spotifySlides : placeholderArray} />
+                        {spotifySlides?.length == 0 ? (
+                           <iframe data-testid="embed-iframe" style={{borderRadius: "12px"}} src="https://open.spotify.com/embed/playlist/1Ots1jSvcnCNpleY2gaj9Q?utm_source=generator&theme=0&si=1cb3d29d60524afc" width="100%" height="352" frameBorder="0" allowFullScreen={false} allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+                        ) : (
+                           <Carousel slides={spotifySlides?.length > 0 ? spotifySlides : placeholderArray} />
+
+                        )}
                      </div>
                   </div>
 

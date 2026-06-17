@@ -72,7 +72,7 @@ export default function Experience() {
                 desc: "Implementing custom API, and UI solutions using Replo, and Javascript.",
                 year: "2025"
               }, {
-                title: "Hipe Japan",
+                title: "Datt Japan",
                 role: "Software Engineer",
                 desc: "Engineering software solutions for large-scale enterprise clients.",
                 year: "2025"

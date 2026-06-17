@@ -90,6 +90,8 @@ export default function Contacts() {
             <textarea
               name="senderMessage"
               placeholder="Write your message here..."
+              rows={5}
+              draggable="false"
               required
             />
           </div>

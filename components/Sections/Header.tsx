@@ -54,7 +54,7 @@ export default function Header({ onChangeSect }: NavProps){
               <p
                 className="text-center text-gray-400"
               >
-                Hey 👋 I&apos;m a Software Engineer with a broad scope of tech capabilities, and a specialization in Web Apps. I am 19 years old, self-taught and an advocate for open-source, and secure software.
+                Hey 👋 I&apos;m a Software Engineer with a broad scope of tech capabilities, and a specialization in Web Apps. I am {new Date().getFullYear() - 2006} years old, self-taught and an advocate for open-source, and secure software.
               </p>
               <br />
 

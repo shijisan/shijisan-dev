@@ -23,7 +23,7 @@ export default function QuillEditor({ value, onChange }: Props) {
           ["clean"],
         ],
       }}
-      className="max-w-md bg-white rounded-lg text-black"
+      className="md:max-w-2xl! w-full bg-white rounded-lg text-black"
       value={value}
       onChange={onChange}
     />

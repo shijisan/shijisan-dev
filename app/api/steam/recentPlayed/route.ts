@@ -14,9 +14,36 @@ export async function GET() {
       }
     );
 
-    return NextResponse.json(res.data);
+    const recentGames = res.data.response.games;
+
+    const games = await Promise.all(
+      recentGames.map(async recentGame => {
+        const res = await axios.get(
+          `https://store.steampowered.com/api/appdetails?appids=${recentGame.appid}&filters=basic,genres`
+        );
+
+        const game = res.data[recentGame.appid];
+
+        if (!game?.success) return null;
+
+        const hasSexualContent = game.data.genres?.some(
+          (g: { description: string }) => g.description === "Sexual Content"
+        ) || game.data.name.includes("18+");
+
+        if (hasSexualContent) return null;
+
+        return {
+          ...recentGame,
+          ...game.data,
+        };
+      })
+    );
+
+    return NextResponse.json(
+      games.filter(game => game !== null)
+    );
   } catch (err) {
     console.error("Failed to fetch recently played games:", err);
-    return NextResponse.json({ error: "Failed to fetch games" }, { status: 500 });
+    return NextResponse.json({ error: "Failed to fetch games", data: err }, { status: 500 });
   }
 }

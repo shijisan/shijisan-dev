@@ -30,6 +30,23 @@ body {
   opacity: 0.03;
 }
 
+.ql-editor {
+  height: 300px;
+  min-height: 300px;
+  max-height: 300px;
+  overflow-y: scroll;
+}
+
+.ql-toolbar.ql-snow {
+  border-left: none!important;
+  border-top: none!important;
+  border-right: none!important;
+}
+
+.ql-toolbar.ql-snow + .ql-container.ql-snow {
+  border: none !important;
+}
+
 @layer components{
   .techs span{
     @apply hover:scale-105 transition-transform;

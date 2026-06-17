@@ -89,22 +89,22 @@ export default function Notes() {
             <div className="h-screen w-full fixed bg-black/50 top-0 left-0 flex items-center justify-center z-30">
                <div className="fixed bottom-4 right-4 text-white gap-4 flex">
                   <button
-                     className="hover:underline hover:cursor-pointer text-foreground/70 hover:text-foreground"
+                     className="hover:underline hover:cursor-pointer text-foreground/70 hover:text-foreground rounded-md bg-foreground/10 py-2 px-4"
                      onClick={() => {
                         setExpand(false);
                         handleDelete();
                      }}
                   >
-                     Delete and Close
+                     Discard
                   </button>
                   <button
-                     className="hover:underline hover:cursor-pointer text-foreground hover:text-white"
+                     className="hover:underline hover:cursor-pointer text-foreground hover:text-white rounded-md bg-foreground/10 py-2 px-4"
                      onClick={() => {
                         setExpand(false);
                         handleSave();
                      }}
                   >
-                     Close and Save
+                     Save
                   </button>
                </div>
                <QuillEditor
